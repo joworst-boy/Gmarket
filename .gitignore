@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+!.env.example
+.DS_Store
+Thumbs.db
+# Dossier hors-sujet (notebooks / bases locales)
+Projet_Python/.venv/
+Projet_Python/.idea/
+Projet_Python/.ipynb_checkpoints/
+Projet_Python/__pycache__/
+*.db
+*.db-journal
+*.sqlite

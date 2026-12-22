@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --font-outfit: "Outfit", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --color-gmarket-dark: #080808;
+  --color-gmarket-card: #141414;
+  --color-gmarket-border: #1f1f1f;
+  --color-gmarket-light: #2a2a2a;
+  --color-gmarket-gold: #ffb300;
+  --color-gmarket-gold-dark: #e6a000;
+  --color-gmarket-gold-light: #ffc233;
+  --color-gmarket-success: #22c55e;
+  --color-gmarket-error: #ef4444;
+  --color-gmarket-whatsapp: #25d366;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-inter);
+    background-color: var(--color-gmarket-dark);
+    color: #f5f5f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit);
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: rgba(255, 179, 0, 0.25);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-gmarket-dark);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gmarket-light);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gmarket-gold);
+  }
+
+  /* Champs non contrôlés par Tailwind : ne pas imposer de padding
+     pour ne pas casser les classes pl-*/ 
+  input:not([class*="pl-"]):not([class*="px-"]):not([class*="p-"]),
+  select:not([class*="pl-"]):not([class*="px-"]):not([class*="p-"]),
+  textarea:not([class*="pl-"]):not([class*="px-"]):not([class*="p-"]) {
+    padding: 10px 14px;
+  }
+
+  input, select, textarea {
+    background-color: var(--color-gmarket-card);
+    border: 1px solid var(--color-gmarket-border);
+    color: #f5f5f5;
+    border-radius: 10px;
+    font-family: var(--font-inter);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-gmarket-gold);
+    box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.1);
+  }
+  input::placeholder, textarea::placeholder {
+    color: #6b6b6b;
+  }
+
+  /* Corrige le fond blanc/jaune de l'autofill Chrome/Edge */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #1c1c1c inset;
+    -webkit-text-fill-color: #f5f5f5;
+    caret-color: #f5f5f5;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    background: linear-gradient(135deg, var(--color-gmarket-gold), var(--color-gmarket-gold-dark));
+    color: #080808;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-outfit);
+  }
+  .btn-gold:hover {
+    background: linear-gradient(135deg, var(--color-gmarket-gold-light), var(--color-gmarket-gold));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(255, 179, 0, 0.3);
+  }
+  .btn-gold:active {
+    transform: translateY(0);
+  }
+  .btn-gold:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--color-gmarket-gold);
+    border: 1px solid var(--color-gmarket-gold);
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-outfit);
+    font-weight: 500;
+  }
+  .btn-outline:hover {
+    background: rgba(255, 179, 0, 0.08);
+    transform: translateY(-1px);
+  }
+  .btn-outline:active {
+    transform: translateY(0);
+  }
+
+  .btn-dark {
+    background: var(--color-gmarket-card);
+    color: #f5f5f5;
+    border: 1px solid var(--color-gmarket-border);
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-outfit);
+    font-weight: 500;
+  }
+  .btn-dark:hover {
+    border-color: var(--color-gmarket-light);
+    background: var(--color-gmarket-light);
+  }
+  .btn-dark:active {
+    transform: scale(0.98);
+  }
+
+  .card {
+    background-color: var(--color-gmarket-card);
+    border: 1px solid var(--color-gmarket-border);
+    border-radius: 14px;
+    transition: all 0.3s;
+  }
+  .card:hover {
+    border-color: var(--color-gmarket-light);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .badge-promo {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-new {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-top {
+    background: linear-gradient(135deg, var(--color-gmarket-gold), var(--color-gmarket-gold-dark));
+    color: #080808;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .field-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #717171;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.35s ease-out;
+  }
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 179, 0, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(255, 179, 0, 0.6); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

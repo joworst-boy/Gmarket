@@ -1,0 +1,66 @@
+Ok on va laisser ce programme. Voilà un algorithme :
+
+DEBUT
+
+Afficher :
+Niveaux d'études:
+1.DUT 1
+2.DUT 2 
+Filières:
+I.DUT Informatique et Communication 
+UE1: Programmations & algorithmes
+Modules:
+1.Programmation Python
+2. Algorithmes & Programmation C/C++
+UE2: Physiques 
+Modules:
+1. Optiques Géométriques 
+2. Traitement du signal
+
+II.DUT Maintenances des Equipements Biomédicales
+UE1: Electricité 
+Modules: 
+1.Analyse Technique
+2.Reseaux Electriques
+UE2: Mathématiques 
+Modules:
+1.Analyses
+2.Algèbres
+Dès que la personne rentre dans la matière:
+Utilisateur:
+1. Étudiant
+2. Professeur
+3. Administration
+
+Lire type_utilisateur
+
+Demander identifiant et mot de passe 
+
+SI identifiants corrects ALORS
+
+    SI utilisateur = étudiant
+
+        afficher ses notes  & Moyenne final si existe
+
+    SINON SI utilisateur = professeur
+ 
+        afficher menu :
+            1. Ajouter note( NB: Chaque étudiants a trois notes ) 
+            2. Modifier note
+            3.Affiche résultats final (NB: le programme calculera la moyenne de chaque étudiant et affichera nom, prénom & moyenne des étudiants à côté)
+
+
+    SINON SI utilisateur = admin
+        afficher menu :
+            1. Ajouter filière( redirection vers niveaux) 
+            2. Ajouter étudiant  (redirection  vers niveaux vers filières)
+             3. Affiche résultats d'une filières
+              4. Exporter le document sous format Excel et pouvant être visualisé sur Excel 
+    
+
+SINON
+    afficher "Accès refusé"
+
+FIN
+
+NB: ce programme doit être relier à ma base de données dans SQLite studio sur ma machine 
